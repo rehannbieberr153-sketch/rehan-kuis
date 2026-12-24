@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REHANABUNG — Tabungan Jangka Panjang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#07090B',
+                        charcoal: '#0E1216',
+                        gold: {
+                            300: '#F2D082',
+                            400: '#E5B85B',
+                            500: '#D4A344',
+                        },
+                        emerald: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background Base */
+        body {
+            background-color: #07090B;
+            color: #F3F4F6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==========================================
+           INTERACTIVE GRID + SPOTLIGHT + AURORA GLOW
+        =========================================== */
+        .bg-stage {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background-color: #07090B;
+        }
+
+        /* Base subtle grid */
+        .bg-grid-base {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        /* Interactive highlighted grid revealed by cursor spotlight */
+        .bg-grid-spotlight {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(52, 211, 153, 0.28) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(242, 208, 130, 0.22) 1px, transparent 1px);
+            background-size: 44px 44px;
+            -webkit-mask-image: radial-gradient(300px circle at var(--bg-mouse-x, 50%) var(--bg-mouse-y, 50%), #000 0%, transparent 100%);
+            mask-image: radial-gradient(300px circle at var(--bg-mouse-x, 50%) var(--bg-mouse-y, 50%), #000 0%, transparent 100%);
+            opacity: 0.95;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Soft spotlight glow aura following cursor */
+        .bg-cursor-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                520px circle at var(--bg-mouse-x, 50%) var(--bg-mouse-y, 50%),
+                rgba(16, 185, 129, 0.14),
+                rgba(242, 208, 130, 0.06) 35%,
+                transparent 70%
+            );
+        }
+
+        /* Animated Aurora Glow Blobs */
+        .aurora-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(110px);
+            opacity: 0.42;
+            will-change: transform;
+        }
+
+        .aurora-1 {
+            width: 55vw;
+            height: 55vw;
+            max-width: 680px;
+            max-height: 680px;
+            top: -18%;
+            left: -12%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.55) 0%, rgba(6, 78, 59, 0.1) 65%, transparent 100%);
+            animation: auroraDrift1 16s ease-in-out infinite alternate;
+        }
+
+        .aurora-2 {
+            width: 50vw;
+            height: 50vw;
+            max-width: 620px;
+            max-height: 620px;
+            bottom: -20%;
+            right: -10%;
+            background: radial-gradient(circle, rgba(229, 184, 91, 0.42) 0%, rgba(180, 83, 9, 0.08) 65%, transparent 100%);
+            animation: auroraDrift2 20s ease-in-out infinite alternate;
+        }
+
+        .aurora-3 {
+            width: 42vw;
+            height: 42vw;
+            max-width: 520px;
+            max-height: 520px;
+            top: 30%;
+            left: 35%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(52, 211, 153, 0.14) 55%, transparent 100%);
+            animation: auroraDrift3 24s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraDrift1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(14%, 12%) scale(1.15); }
+        }
+
+        @keyframes auroraDrift2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-12%, -10%) scale(1.18); }
+        }
+
+        @keyframes auroraDrift3 {
+            0% { transform: translate(-8%, 6%) scale(0.95); }
+            100% { transform: translate(10%, -12%) scale(1.12); }
+        }
+
+        /* Dark Glassmorphism Card */
+        .glass-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(14, 18, 22, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(229, 184, 91, 0.3);
+        }
+
+        /* Specular Spotlight Light mengikuti posisi mouse */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                420px circle at var(--mouse-x) var(--mouse-y),
+                rgba(52, 211, 153, 0.14),
+                rgba(242, 208, 130, 0.07) 35%,
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Diagonal Light Streak (kilau cahaya berkala) */
+        .glass-streak::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -120%;
+            width: 65%;
+            height: 200%;
+            background: linear-gradient(
+                105deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.04) 35%,
+                rgba(242, 208, 130, 0.14) 50%,
+                rgba(52, 211, 153, 0.12) 58%,
+                transparent 100%
+            );
+            transform: rotate(18deg);
+            animation: lightStreakSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .glass-streak-amber::after {
+            background: linear-gradient(
+                105deg,
+                transparent 0%,
+                rgba(251, 146, 60, 0.06) 35%,
+                rgba(252, 211, 77, 0.18) 50%,
+                rgba(52, 211, 153, 0.12) 60%,
+                transparent 100%
+            );
+            animation-duration: 5.2s;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes lightStreakSweep {
+            0% { left: -120%; opacity: 0; }
+            12% { opacity: 1; }
+            38% { left: 160%; opacity: 0.9; }
+            45%, 100% { left: 160%; opacity: 0; }
+        }
+
+        /* Pastikan konten di dalam glass-card berada di atas layer kilau */
+        .glass-card > * {
+            position: relative;
+            z-index: 3;
+        }
+
+        /* ==========================================
+           INTERACTIVE CUSTOM CURSOR (Non-touch only)
+        =========================================== */
+        .cursor-dot,
+        .cursor-ring {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+        }
+
+        @media (pointer: fine) {
+            body, a, button, input, select, label {
+                cursor: none !important;
+            }
+
+            .cursor-dot {
+                display: block;
+                width: 7px;
+                height: 7px;
+                background: #F2D082;
+                box-shadow: 0 0 10px rgba(242, 208, 130, 0.9), 0 0 20px rgba(16, 185, 129, 0.6);
+                transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+            }
+
+            .cursor-ring {
+                display: block;
+                width: 36px;
+                height: 36px;
+                border: 1.5px solid rgba(242, 208, 130, 0.55);
+                background: rgba(16, 185, 129, 0.06);
+                backdrop-filter: blur(2px);
+                box-shadow: 0 0 18px rgba(16, 185, 129, 0.18), inset 0 0 10px rgba(242, 208, 130, 0.12);
+                transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                            height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                            border-color 0.25s ease,
+                            background 0.25s ease,
+                            transform 0.12s ease;
+            }
+
+            .cursor-ring.is-hover {
+                width: 58px;
+                height: 58px;
+                border-color: rgba(52, 211, 153, 0.85);
+                background: rgba(52, 211, 153, 0.12);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 0 26px rgba(52, 211, 153, 0.35), inset 0 0 14px rgba(242, 208, 130, 0.22);
+            }
+
+            .cursor-dot.is-hover {
+                width: 5px;
+                height: 5px;
+                background: #34D399;
+            }
+
+            .cursor-ring.is-down {
+                width: 26px;
+                height: 26px;
+                border-color: rgba(242, 208, 130, 0.95);
+                background: rgba(242, 208, 130, 0.22);
+            }
+        }
+
+        .glass-card:hover {
+            border-color: rgba(229, 184, 91, 0.25);
+        }
+
+        .glass-input {
+            background: rgba(7, 9, 11, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #F9FAFB;
+            transition: all 0.25s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Shake Animation for Wrong Password */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Subtle Fire Flicker Animation */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6)); }
+            50% { transform: scale(1.1) rotate(2deg); filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.85)); }
+        }
+        .animate-fire {
+            animation: flicker 2.2s ease-in-out infinite;
+        }
+
+        /* ==========================================
+           LAYERED FLICKERING FLAME SVG ANIMATIONS
+        =========================================== */
+        .flame-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+        }
+
+        .flame-svg {
+            overflow: visible;
+            filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.65));
+        }
+
+        .flame-outer {
+            transform-origin: 50% 88%;
+            animation: flickerOuter 1.35s ease-in-out infinite alternate;
+        }
+
+        .flame-mid {
+            transform-origin: 50% 88%;
+            animation: flickerInner 0.95s ease-in-out infinite alternate-reverse;
+        }
+
+        .flame-core {
+            transform-origin: 50% 90%;
+            animation: flickerInner 0.7s ease-in-out infinite alternate;
+        }
+
+        .flame-glow {
+            position: absolute;
+            inset: -8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.45) 0%, rgba(239, 68, 68, 0.15) 45%, transparent 72%);
+            animation: glowPulse 1.8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes flickerOuter {
+            0% { transform: scale(1, 1) skewX(-2deg) rotate(-1deg); }
+            35% { transform: scale(0.95, 1.07) skewX(2.5deg) rotate(1.5deg); }
+            70% { transform: scale(1.04, 0.96) skewX(-1.5deg) rotate(-1deg); }
+            100% { transform: scale(1.02, 1.09) skewX(2deg) rotate(1deg); }
+        }
+
+        @keyframes flickerInner {
+            0% { transform: scale(0.94, 1.04) skewX(2deg); opacity: 0.92; }
+            50% { transform: scale(1.06, 0.95) skewX(-2deg); opacity: 1; }
+            100% { transform: scale(0.98, 1.08) skewX(1deg); opacity: 0.95; }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(0.92); opacity: 0.65; }
+            50% { transform: scale(1.18); opacity: 1; }
+        }
+
+        /* Surge state saat streak bertambah / target harian selesai */
+        .flame-wrapper.flame-surge {
+            transform: scale(1.38) translateY(-3px);
+            filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.95)) brightness(1.3);
+        }
+
+        .flame-wrapper.flame-surge .flame-glow {
+            transform: scale(1.55);
+            opacity: 1;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.75) 0%, rgba(249, 115, 22, 0.35) 50%, transparent 75%);
+        }
+
+        /* State api padam (abu-abu minimalis seperti referensi saat 0 streak) */
+        .flame-wrapper.is-inactive .flame-svg {
+            filter: grayscale(1) opacity(0.58) drop-shadow(0 0 0 transparent);
+        }
+
+        .flame-wrapper.is-inactive .flame-outer,
+        .flame-wrapper.is-inactive .flame-mid,
+        .flame-wrapper.is-inactive .flame-core {
+            animation: none;
+        }
+
+        .flame-wrapper.is-inactive .flame-glow {
+            opacity: 0;
+        }
+
+        /* ==========================================
+           POP-UP COUNTER & FLOATING +1 BADGE
+        =========================================== */
+        @keyframes streakPop {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.48) rotate(-8deg); color: #FDE047; text-shadow: 0 0 24px rgba(251, 191, 36, 0.85); }
+            52% { transform: scale(1.18) rotate(5deg); }
+            75% { transform: scale(1.26) rotate(-2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .streak-pop {
+            display: inline-block;
+            animation: streakPop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes floatUpFade {
+            0% { opacity: 0; transform: translate(-50%, 6px) scale(0.65); }
+            18% { opacity: 1; transform: translate(-50%, -10px) scale(1.12); }
+            70% { opacity: 1; transform: translate(-50%, -32px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -52px) scale(0.88); }
+        }
+
+        .floating-streak-badge {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 30;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            color: #07090B;
+            background: linear-gradient(135deg, #FDE047 0%, #FB923C 55%, #34D399 100%);
+            box-shadow: 0 6px 20px rgba(251, 146, 60, 0.55);
+            animation: floatUpFade 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #07090B; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(229, 184, 91, 0.4); }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Glow Text */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #F2D082 0%, #D4A344 50%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Tab Transition */
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+            animation: fadeUp 0.35s ease-out forwards;
+        }
+
+        /* Sembunyikan scrollbar horizontal pada navigasi tab di HP */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Responsivitas ekstra untuk layar HP kecil */
+        @media (max-width: 640px) {
+            body {
+                -webkit-tap-highlight-color: transparent;
+            }
+            .glass-card {
+                border-radius: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Interactive Grid + Spotlight + Aurora Glow Background -->
+    <div id="bgStage" class="bg-stage" aria-hidden="true">
+        <div class="aurora-orb aurora-1"></div>
+        <div class="aurora-orb aurora-2"></div>
+        <div class="aurora-orb aurora-3"></div>
+        <div class="bg-grid-base"></div>
+        <div class="bg-grid-spotlight"></div>
+        <div class="bg-cursor-glow"></div>
+    </div>
+
+    <!-- Custom Interactive Cursor -->
+    <div id="cursorDot" class="cursor-dot"></div>
+    <div id="cursorRing" class="cursor-ring"></div>
+
+    <!-- Confetti Particle Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Custom Toast / Notification Container -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Custom Confirmation Modal (Replacing confirm()) -->
+    <div id="confirmModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-2xl p-6 max-w-sm w-full border border-white/10 shadow-2xl animate-fade-up">
+            <h3 id="confirmTitle" class="font-display text-lg font-semibold text-white mb-2">Konfirmasi</h3>
+            <p id="confirmMessage" class="text-sm text-gray-400 mb-6 leading-relaxed">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+            <div class="flex items-center justify-end gap-3">
+                <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 transition">Batal</button>
+                <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-obsidian bg-gradient-to-r from-gold-400 to-emerald-400 hover:opacity-90 transition">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         1. LOCK SCREEN / LOGIN PAGE
+    =========================================== -->
+    <section id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/95 backdrop-blur-2xl transition-all duration-700">
+        <div id="lockCard" class="glass-card glass-streak w-full max-w-md rounded-3xl p-8 md:p-10 relative overflow-hidden">
+            <!-- Decorative top line -->
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/70 to-transparent"></div>
+            
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-gold-400/20 border border-white/10 flex items-center justify-center shadow-lg">
+                    <svg class="w-8 h-8 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <p class="font-display text-xs uppercase tracking-[0.25em] text-emerald-400 mb-2">Private Wealth Vault</p>
+                <h1 class="font-display text-3xl font-bold tracking-tight text-white">REHA<span class="text-gradient-gold">NABUNG</span></h1>
+                <p class="text-sm text-gray-400 mt-2">Masukkan kata sandi brankas untuk mengakses tabungan jangka panjang Anda.</p>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+                <div class="relative">
+                    <input type="password" id="loginPassword" placeholder="Masukkan Password..." autocomplete="off"
+                        class="glass-input w-full rounded-2xl px-4 py-3.5 text-center text-lg tracking-widest font-display placeholder:text-gray-500 placeholder:tracking-normal placeholder:font-sans placeholder:text-sm">
+                    <button type="button" id="toggleLoginPw" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition" aria-label="Tampilkan password">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <p id="loginError" class="text-xs text-rose-400 text-center min-h-[1rem] opacity-0 transition-opacity"></p>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl font-display font-semibold text-sm tracking-wide text-obsidian bg-gradient-to-r from-gold-300 via-gold-400 to-emerald-400 hover:shadow-[0_0_25px_rgba(16,185,129,0.35)] active:scale-[0.98] transition-all">
+                    BUKA BRANKAS
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. MAIN DASHBOARD APPLICATION
+    =========================================== -->
+    <main id="appContainer" class="hidden max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 pb-20">
+        
+        <!-- Top Header Bar -->
+        <header class="flex items-center justify-between gap-2.5 sm:gap-4 mb-5 sm:mb-8">
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-gold-400/20 border border-white/10 flex items-center justify-center">
+                    <span class="font-display font-bold text-base sm:text-lg text-gradient-gold">RN</span>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-display text-lg sm:text-2xl font-bold tracking-tight text-white truncate">REHA<span class="text-gradient-gold">NABUNG</span></h1>
+                    <p class="text-[11px] sm:text-xs text-gray-400 truncate" id="currentDateLabel">Memuat tanggal...</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Sound Mute Toggle -->
+                <button id="soundToggleBtn" title="Efek Suara Aktif/Mati" class="glass-card rounded-full w-9 h-9 flex items-center justify-center text-gray-300 hover:text-gold-300 transition">
+                    <span id="soundIcon" class="text-sm leading-none">🔊</span>
+                </button>
+
+                <!-- Streak Mini Badge -->
+                <div class="glass-card glass-streak glass-streak-amber rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex items-center gap-1.5 sm:gap-2 border border-amber-500/30 shadow-[0_0_20px_rgba(245,158,11,0.18)]">
+                    <span id="headerFireIcon" class="text-sm sm:text-base leading-none animate-fire">🔥</span>
+                    <span class="font-display font-bold text-xs sm:text-sm text-gold-300"><span id="headerStreakCount">0</span> <span class="text-xs font-normal text-gray-400 hidden sm:inline">Hari Streak</span></span>
+                </div>
+                
+                <!-- Logout / Lock Button -->
+                <button id="lockBtn" class="glass-card hover:border-rose-500/40 rounded-full w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 text-xs font-medium text-gray-300 hover:text-rose-300 flex items-center justify-center gap-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Kunci</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Summary Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 mb-6 sm:mb-8">
+            <!-- Total Balance Card -->
+            <div class="lg:col-span-7 glass-card glass-streak rounded-3xl p-5 sm:p-8 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3">
+                        <span class="text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] text-gray-400 font-display">Total Saldo Tabungan</span>
+                        <span id="overallStatusPill" class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Aktif Bertumbuh</span>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-3 mb-5 sm:mb-6">
+                        <h2 id="totalBalanceDisplay" class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight break-all sm:break-normal">Rp 0</h2>
+                        <button type="button" id="togglePrivacyBtn" title="Sembunyikan/Tampilkan Saldo" class="shrink-0 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-gold-300 border border-white/10 transition">
+                            <svg id="privacyEyeIcon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div>
+                    <div class="flex flex-wrap items-end justify-between gap-1 text-[11px] sm:text-xs mb-2">
+                        <span class="text-gray-400">Total Target Impian: <strong id="totalTargetDisplay" class="text-gray-200 font-display">Rp 0</strong></span>
+                        <span id="overallPercentLabel" class="font-display font-bold text-gold-300 text-xs sm:text-sm">0%</span>
+                    </div>
+                    <div class="h-2.5 w-full rounded-full bg-white/5 overflow-hidden border border-white/5">
+                        <div id="overallProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-gold-300 transition-all duration-1000 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Saving Streak Card -->
+            <div id="streakCard" class="lg:col-span-5 glass-card glass-streak glass-streak-amber rounded-3xl p-5 sm:p-7 relative overflow-hidden flex flex-col justify-between border border-white/10">
+                <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-gold-400/10 blur-3xl pointer-events-none"></div>
+                
+                <!-- Layout Minimalis ala Referensi: Api Besar Kiri + Teks Kanan + Chevron -->
+                <div class="flex items-center justify-between gap-3 sm:gap-4 mb-5">
+                    <div class="flex items-center gap-3.5 sm:gap-5 min-w-0">
+                        <div id="streakFlameBox" class="shrink-0 flex items-center justify-center relative">
+                            <div id="streakFlameWrapper" class="flame-wrapper is-inactive">
+                                <span class="flame-glow"></span>
+                                <svg class="flame-svg w-14 h-14 sm:w-20 sm:h-20 relative z-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="flameOuterGrad" x1="32" y1="6" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FB923C"/>
+                                            <stop offset="55%" stop-color="#EF4444"/>
+                                            <stop offset="100%" stop-color="#B91C1C"/>
+                                        </linearGradient>
+                                        <linearGradient id="flameMidGrad" x1="32" y1="18" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FDE047"/>
+                                            <stop offset="60%" stop-color="#F59E0B"/>
+                                            <stop offset="100%" stop-color="#EA580C"/>
+                                        </linearGradient>
+                                        <linearGradient id="flameCoreGrad" x1="32" y1="30" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FFFFFF"/>
+                                            <stop offset="65%" stop-color="#FEF08A"/>
+                                            <stop offset="100%" stop-color="#FBBF24"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Outer Flame -->
+                                    <path class="flame-outer" d="M32 6C31.5 16 20 22 18 35C16.2 46.8 23.2 57 32 58C42.2 57 48.2 47.4 46.5 34.5C45.3 25.5 39.8 20.5 37.5 14C36 18 34.5 21 32 23C33 17.5 33.8 11.5 32 6Z" fill="url(#flameOuterGrad)"/>
+                                    <!-- Mid Flame -->
+                                    <path class="flame-mid" d="M32 20C27.2 27 23.5 33.2 23.5 41.2C23.5 49.1 27.6 54.5 32.5 55C38.1 54.5 41.8 48.6 41.5 40.8C41.2 33.8 36.8 28.5 32 20Z" fill="url(#flameMidGrad)"/>
+                                    <!-- Inner Core -->
+                                    <path class="flame-core" d="M32 33C29.3 37.2 27.4 40.8 27.4 45.2C27.4 49.6 29.7 52.8 32.2 53C35.2 52.8 37.1 49.5 37 45.2C36.9 41.2 34.6 37.4 32 33Z" fill="url(#flameCoreGrad)"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="min-w-0">
+                            <span id="streakNumberWrap" class="relative inline-block">
+                                <span id="streakNumber" class="font-display text-4xl sm:text-5xl font-bold text-white leading-none inline-block">0</span>
+                            </span>
+                            <div class="font-display text-sm sm:text-base font-semibold text-gray-200 mt-1">day streak</div>
+                            <p id="streakSubtitle" class="text-xs text-gray-400 mt-0.5 leading-snug">Nabung hari ini untuk menyalakan apimu</p>
+                        </div>
+                    </div>
+
+                    <button type="button" id="previewStreakAnimBtn" title="Uji ulang efek animasi streak" class="shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:text-gold-300 hover:bg-white/5 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 7-Day Dot Tracker (Sen-Min) -->
+                <div class="mb-5">
+                    <div id="streakHeatmap" class="grid grid-flow-col grid-rows-7 gap-1 sm:gap-1.5 overflow-x-auto pb-2 no-scrollbar">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <button id="checkInBtn" class="w-full py-3 rounded-2xl font-display font-semibold text-xs sm:text-sm tracking-wide transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-400 text-obsidian hover:shadow-[0_0_20px_rgba(16,185,129,0.35)] active:scale-[0.98]">
+                    <span>⚡</span> <span id="checkInBtnText">Check-in / Nabung Hari Ini</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar">
+            <button data-tab="tab-overview" class="tab-btn active px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-medium transition whitespace-nowrap bg-white/10 text-white border border-white/15">Ringkasan & Grafik</button>
+            <button data-tab="tab-targets" class="tab-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-medium transition whitespace-nowrap text-gray-400 hover:text-white border border-transparent hover:bg-white/5">Target Impian</button>
+            <button data-tab="tab-history" class="tab-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-medium transition whitespace-nowrap text-gray-400 hover:text-white border border-transparent hover:bg-white/5">Riwayat Transaksi</button>
+            <button data-tab="tab-settings" class="tab-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-medium transition whitespace-nowrap text-gray-400 hover:text-white border border-transparent hover:bg-white/5">Pengaturan</button>
+        </nav>
+
+        <!-- TAB 1: OVERVIEW (Quick Transaction + SVG Chart) -->
+        <div id="tab-overview" class="tab-panel active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Quick Deposit / Withdraw Form -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-display text-lg font-semibold text-white">Catat Transaksi</h3>
+                        <div class="flex rounded-xl bg-black/40 p-1 border border-white/5">
+                            <button type="button" id="modeDeposit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 transition">Setor</button>
+                            <button type="button" id="modeWithdraw" class="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition">Tarik</button>
+                        </div>
+                    </div>
+
+                    <form id="txForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Nominal (Rp)</label>
+                            <input type="text" id="txAmount" inputmode="numeric" placeholder="Contoh: 100.000" required
+                                class="glass-input w-full rounded-xl px-4 py-3 text-base font-display font-semibold">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Pilih Target Impian</label>
+                            <select id="txTarget" class="glass-input w-full rounded-xl px-4 py-3 text-sm bg-obsidian">
+                                <!-- Filled by JS -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Catatan Singkat (Opsional)</label>
+                            <input type="text" id="txNote" placeholder="Misal: Sisihan gaji / uang jajan"
+                                class="glass-input w-full rounded-xl px-4 py-3 text-sm">
+                        </div>
+
+                        <label id="autoStreakLabel" class="flex items-center gap-2.5 text-xs text-gray-300 cursor-pointer pt-1">
+                            <input type="checkbox" id="autoCheckIn" checked class="w-4 h-4 rounded accent-emerald-500 bg-obsidian border-white/20">
+                            <span>Otomatis aktifkan streak harian hari ini</span>
+                        </label>
+
+                        <button type="submit" id="txSubmitBtn" class="w-full py-3.5 rounded-xl font-display font-semibold text-sm text-obsidian bg-gradient-to-r from-gold-300 to-emerald-400 hover:opacity-95 active:scale-[0.98] transition mt-2">
+                            Simpan Setoran
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Pure SVG Growth Chart -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-display text-lg font-semibold text-white">Pertumbuhan Tabungan</h3>
+                            <p class="text-xs text-gray-400">Akumulasi saldo dari riwayat transaksi terakhir Anda</p>
+                        </div>
+                        <span class="text-xs font-mono text-gold-300 bg-gold-400/10 border border-gold-400/20 px-2.5 py-1 rounded-lg">LIVE SVG</span>
+                    </div>
+                    <div id="chartContainer" class="flex-1 min-h-[240px] w-full flex items-center justify-center relative">
+                        <!-- Pure SVG Chart rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Heatmap Streak 12 Minggu & Milestone Badges -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-display text-base font-semibold text-white">Kalender Konsistensi (12 Minggu)</h3>
+                            <p class="text-xs text-gray-400">Setiap kotak emerald-gold menandakan hari aktif menabung / check-in</p>
+                        </div>
+                        <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg">HEATMAP</span>
+                    </div>
+                    <div id="streakHeatmap" class="grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto pb-1">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-display text-base font-semibold text-white">Milestone & Level Brankas</h3>
+                            <p class="text-xs text-gray-400" id="vaultLevelLabel">Level: Pemula</p>
+                        </div>
+                        <span id="badgeCountPill" class="text-[11px] font-mono text-gold-300 bg-gold-400/10 border border-gold-400/20 px-2.5 py-1 rounded-lg">0/4</span>
+                    </div>
+                    <div id="badgesGrid" class="grid grid-cols-2 gap-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: TARGETS / IMPIAN -->
+        <div id="tab-targets" class="tab-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Add Target Form -->
+                <div class="lg:col-span-4 glass-card rounded-3xl p-6 h-fit">
+                    <h3 class="font-display text-lg font-semibold text-white mb-4">Tambah Target Impian</h3>
+                    <form id="targetForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Nama Target</label>
+                            <input type="text" id="targetName" placeholder="Misal: Laptop Baru / Dana Darurat" required
+                                class="glass-input w-full rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Nominal Target (Rp)</label>
+                            <input type="text" id="targetAmount" inputmode="numeric" placeholder="Contoh: 15.000.000" required
+                                class="glass-input w-full rounded-xl px-4 py-2.5 text-sm font-display">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Deadline (Bulan & Tahun)</label>
+                            <input type="month" id="targetDeadline" required
+                                class="glass-input w-full rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl font-display font-semibold text-sm text-obsidian bg-gradient-to-r from-emerald-400 to-gold-300 hover:opacity-95 transition">
+                            + Buat Target Baru
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Targets List -->
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4" id="targetsList">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: TRANSACTION HISTORY -->
+        <div id="tab-history" class="tab-panel">
+            <div class="glass-card rounded-3xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="font-display text-lg font-semibold text-white">Riwayat Transaksi</h3>
+                        <p class="text-xs text-gray-400">Semua catatan setoran dan penarikan saldo Anda</p>
+                    </div>
+                    <span id="txCountBadge" class="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">0 Transaksi</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-gray-400 font-display">
+                                <th class="pb-3 pr-4">Tanggal</th>
+                                <th class="pb-3 pr-4">Target / Kategori</th>
+                                <th class="pb-3 pr-4">Catatan</th>
+                                <th class="pb-3 pr-4 text-right">Nominal</th>
+                                <th class="pb-3 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody" class="text-sm divide-y divide-white/5">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: SETTINGS -->
+        <div id="tab-settings" class="tab-panel">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Change Password -->
+                <div class="glass-card rounded-3xl p-6">
+                    <h3 class="font-display text-lg font-semibold text-white mb-1">Keamanan Brankas</h3>
+                    <p class="text-xs text-gray-400 mb-5">Ubah kata sandi login. Disimpan permanen di browser Anda.</p>
+                    <form id="changePwForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Password Lama</label>
+                            <input type="password" id="oldPw" required class="glass-input w-full rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Password Baru</label>
+                            <input type="password" id="newPw" required minlength="4" placeholder="Minimal 4 karakter" class="glass-input w-full rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl font-display font-semibold text-sm bg-white/10 hover:bg-white/15 text-white border border-white/15 transition">
+                            Perbarui Password
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Data Management -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-1">Manajemen Data</h3>
+                        <p class="text-xs text-gray-400 mb-5">Semua data tersimpan aman secara lokal di perangkat ini (<code class="text-gold-300">localStorage</code>).</p>
+                    </div>
+                    <div class="space-y-3">
+                        <button id="exportJsonBtn" class="w-full py-3 rounded-xl font-display font-medium text-sm bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/20 transition">
+                            Unduh Backup Data (JSON)
+                        </button>
+                        <label class="block w-full py-3 rounded-xl font-display font-medium text-sm text-center bg-gold-400/15 hover:bg-gold-400/25 text-gold-300 border border-gold-400/25 transition cursor-pointer">
+                            Pulihkan / Import Backup (JSON)
+                            <input type="file" id="importJsonInput" accept="application/json" class="hidden">
+                        </label>
+                        <button id="resetDataBtn" class="w-full py-3 rounded-xl font-display font-medium text-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/20 transition">
+                            Reset Semua Data Tabungan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==========================================
+         JAVASCRIPT APPLICATION LOGIC
+    =========================================== -->
+    <script>
+        (function() {
+            const STORAGE_KEY = 'aura_vault_data_v1';
+
+            // Default Initial State
+            const defaultState = {
+                password: 'admin123',
+                streak: {
+                    count: 0,
+                    lastDate: null, // 'YYYY-MM-DD'
+                    history: []     // array of 'YYYY-MM-DD'
+                },
+                targets: [
+                    { id: 't1', name: 'Dana Darurat', amount: 10000000, deadline: '2027-12' },
+                    { id: 't2', name: 'Laptop & Produktivitas', amount: 15000000, deadline: '2027-06' }
+                ],
+                transactions: [
+                    {
+                        id: 'tx1',
+                        type: 'deposit',
+                        amount: 500000,
+                        targetId: 't1',
+                        note: 'Saldo awal brankas',
+                        date: new Date().toISOString()
+                    }
+                ]
+            };
+
+            let state = loadState();
+            let txMode = 'deposit'; // 'deposit' | 'withdraw'
+            let displayedBalance = 0;
+            let privacyMode = false;
+            let soundEnabled = true;
+            let autoLockTimer = null;
+            const AUTO_LOCK_MS = 5 * 60 * 1000; // 5 menit tanpa aktivitas
+
+            // --- Web Audio API Sound Effects (Tanpa file eksternal) ---
+            function playSound(type = 'deposit') {
+                if (!soundEnabled) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    const now = ctx.currentTime;
+
+                    if (type === 'deposit') {
+                        [587.33, 880].forEach((freq, i) => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                            gain.gain.setValueAtTime(0.08, now + i * 0.08);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start(now + i * 0.08);
+                            osc.stop(now + i * 0.08 + 0.26);
+                        });
+                    } else if (type === 'streak') {
+                        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(freq, now + i * 0.06);
+                            gain.gain.setValueAtTime(0.07, now + i * 0.06);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.32);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start(now + i * 0.06);
+                            osc.stop(now + i * 0.06 + 0.34);
+                        });
+                    }
+                } catch {}
+            }
+
+            // --- Auto-Lock Timer (Keamanan 5 menit) ---
+            function resetAutoLockTimer() {
+                clearTimeout(autoLockTimer);
+                const app = document.getElementById('appContainer');
+                if (!app || app.classList.contains('hidden')) return;
+                autoLockTimer = setTimeout(() => {
+                    document.getElementById('lockBtn').click();
+                    showToast('Brankas dikunci otomatis karena tidak ada aktivitas.', 'gold');
+                }, AUTO_LOCK_MS);
+            }
+
+            // --- Helper: LocalStorage ---
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return structuredClone(defaultState);
+                    const parsed = JSON.parse(raw);
+                    return { ...structuredClone(defaultState), ...parsed };
+                } catch {
+                    return structuredClone(defaultState);
+                }
+            }
+
+            function saveState() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            }
+
+            // --- Helper: Currency & Dates ---
+            function formatRupiah(num) {
+                const abs = Math.round(Math.abs(num));
+                return (num < 0 ? '-Rp ' : 'Rp ') + abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            }
+
+            function parseNumberInput(str) {
+                const cleaned = String(str).replace(/[^\d]/g, '');
+                return cleaned ? parseInt(cleaned, 10) : 0;
+            }
+
+            function formatInputWithDots(inputEl) {
+                inputEl.addEventListener('input', () => {
+                    const val = parseNumberInput(inputEl.value);
+                    inputEl.value = val ? val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+                });
+            }
+
+            function getTodayStr() {
+                const d = new Date();
+                const year = d.getFullYear();
+                const month = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+
+            function getYesterdayStr() {
+                const d = new Date();
+                d.setDate(d.getDate() - 1);
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            }
+
+            // --- Helper: Toast Notification ---
+            function showToast(msg, type = 'success') {
+                const container = document.getElementById('toastContainer');
+                const el = document.createElement('div');
+                const borderColor = type === 'error' ? 'border-rose-500/40' : type === 'gold' ? 'border-gold-400/40' : 'border-emerald-500/40';
+                const icon = type === 'error' ? '⚠️' : type === 'gold' ? '🏆' : '✨';
+                el.className = `glass-card ${borderColor} rounded-2xl px-4 py-3 text-xs sm:text-sm text-white flex items-center gap-2.5 shadow-xl pointer-events-auto animate-fade-up`;
+                el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateX(20px)';
+                    el.style.transition = 'all 0.3s ease';
+                    setTimeout(() => el.remove(), 300);
+                }, 3200);
+            }
+
+            // --- Helper: Custom Confirm Modal ---
+            function showConfirm(title, message, onConfirm) {
+                const modal = document.getElementById('confirmModal');
+                document.getElementById('confirmTitle').textContent = title;
+                document.getElementById('confirmMessage').textContent = message;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                const okBtn = document.getElementById('confirmOkBtn');
+                const cancelBtn = document.getElementById('confirmCancelBtn');
+
+                const cleanup = () => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                };
+
+                okBtn.onclick = () => { cleanup(); onConfirm(); };
+                cancelBtn.onclick = cleanup;
+            }
+
+            // --- Confetti Particle Effect ---
+            function triggerConfetti() {
+                const canvas = document.getElementById('confettiCanvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const colors = ['#F2D082', '#10B981', '#34D399', '#D4A344', '#FFFFFF'];
+                const particles = Array.from({ length: 85 }, () => ({
+                    x: canvas.width / 2,
+                    y: canvas.height * 0.4,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 1.2) * 13,
+                    size: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    gravity: 0.32,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10
+                }));
+
+                function animate() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    let active = false;
+                    particles.forEach(p => {
+                        if (p.alpha <= 0) return;
+                        active = true;
+                        p.vy += p.gravity;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rot += p.rotSpeed;
+                        p.alpha -= 0.014;
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rot * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                        ctx.restore();
+                    });
+                    if (active) requestAnimationFrame(animate);
+                    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+                animate();
+            }
+
+            // --- Streak Sparks & Confetti Burst (dari koordinat ikon api/kartu streak) ---
+            function triggerStreakSparks(originEl) {
+                const canvas = document.getElementById('confettiCanvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const rect = originEl ? originEl.getBoundingClientRect() : null;
+                const originX = rect ? rect.left + rect.width / 2 : canvas.width / 2;
+                const originY = rect ? rect.top + rect.height / 2 : canvas.height * 0.35;
+
+                const sparkColors = ['#FDE047', '#FBBF24', '#FB923C', '#F97316', '#F43F5E', '#FB7185', '#34D399', '#FFFFFF'];
+                const particles = [];
+
+                // Bara api bulat (sparks) + confetti tipis
+                for (let i = 0; i < 65; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 3 + Math.random() * 10;
+                    const isConfetti = i % 3 === 0;
+                    particles.push({
+                        x: originX,
+                        y: originY,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 4.5,
+                        size: isConfetti ? Math.random() * 6 + 4 : Math.random() * 4.5 + 2,
+                        color: sparkColors[Math.floor(Math.random() * sparkColors.length)],
+                        alpha: 1,
+                        gravity: isConfetti ? 0.24 : 0.18,
+                        drag: 0.985,
+                        rot: Math.random() * 360,
+                        rotSpeed: (Math.random() - 0.5) * 14,
+                        isConfetti
+                    });
+                }
+
+                function animateBurst() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    let active = false;
+                    particles.forEach(p => {
+                        if (p.alpha <= 0) return;
+                        active = true;
+                        p.vx *= p.drag;
+                        p.vy = p.vy * p.drag + p.gravity;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rot += p.rotSpeed;
+                        p.alpha -= p.isConfetti ? 0.015 : 0.02;
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rot * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+
+                        if (p.isConfetti) {
+                            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.45);
+                        } else {
+                            ctx.shadowColor = p.color;
+                            ctx.shadowBlur = 10;
+                            ctx.beginPath();
+                            ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        ctx.restore();
+                    });
+                    if (active) requestAnimationFrame(animateBurst);
+                    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+                animateBurst();
+            }
+
+            // --- Combo Animasi Streak: Api Surge + Pop-up Counter + Floating Badge + Sparks ---
+            function triggerStreakComboAnimation(badgeText = '+1 STREAK!') {
+                const flameWrap = document.getElementById('streakFlameWrapper');
+                const flameBox = document.getElementById('streakFlameBox');
+                const numberEl = document.getElementById('streakNumber');
+                const numberWrap = document.getElementById('streakNumberWrap');
+                const headerCount = document.getElementById('headerStreakCount');
+
+                // 1. Flame Surge
+                if (flameWrap) {
+                    flameWrap.classList.remove('flame-surge');
+                    void flameWrap.offsetWidth;
+                    flameWrap.classList.add('flame-surge');
+                    setTimeout(() => flameWrap.classList.remove('flame-surge'), 950);
+                }
+
+                // 2. Pop-up Counter Spring Bounce
+                [numberEl, headerCount].forEach(el => {
+                    if (!el) return;
+                    el.classList.remove('streak-pop');
+                    void el.offsetWidth;
+                    el.classList.add('streak-pop');
+                });
+
+                // 3. Floating Badge '+1 STREAK!'
+                if (numberWrap) {
+                    const badge = document.createElement('span');
+                    badge.className = 'floating-streak-badge';
+                    badge.textContent = badgeText;
+                    numberWrap.appendChild(badge);
+                    setTimeout(() => badge.remove(), 1300);
+                }
+
+                // 4. Sparks & Confetti langsung dari koordinat ikon api
+                triggerStreakSparks(flameBox || document.getElementById('streakCard'));
+            }
+
+            // --- Animate Number Counter ---
+            function animateValue(el, start, end, duration = 650) {
+                if (!el) return;
+                const startTime = performance.now();
+                function update(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(start + (end - start) * eased);
+                    el.textContent = formatRupiah(current);
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+                requestAnimationFrame(update);
+            }
+
+            // --- Calculations ---
+            function getTotalBalance() {
+                return state.transactions.reduce((acc, tx) => acc + (tx.type === 'deposit' ? tx.amount : -tx.amount), 0);
+            }
+
+            function getBalanceForTarget(targetId) {
+                return state.transactions
+                    .filter(tx => tx.targetId === targetId)
+                    .reduce((acc, tx) => acc + (tx.type === 'deposit' ? tx.amount : -tx.amount), 0);
+            }
+
+            function getTotalTarget() {
+                return state.targets.reduce((acc, t) => acc + t.amount, 0);
+            }
+
+            // --- Streak Logic ---
+            function syncStreakStatus() {
+                const today = getTodayStr();
+                const yesterday = getYesterdayStr();
+                if (state.streak.lastDate && state.streak.lastDate !== today && state.streak.lastDate !== yesterday) {
+                    state.streak.count = 0;
+                    saveState();
+                }
+            }
+
+            function doCheckIn(silent = false) {
+                const today = getTodayStr();
+                if (state.streak.lastDate === today) {
+                    if (!silent) showToast('Kamu sudah check-in streak hari ini! Pertahankan!', 'gold');
+                    return;
+                }
+                const yesterday = getYesterdayStr();
+                if (state.streak.lastDate === yesterday) {
+                    state.streak.count += 1;
+                } else {
+                    state.streak.count = 1;
+                }
+                state.streak.lastDate = today;
+                if (!state.streak.history.includes(today)) {
+                    state.streak.history.push(today);
+                }
+                saveState();
+                renderStreak();
+                triggerStreakComboAnimation('+1 STREAK!');
+                playSound('streak');
+                showToast(`Streak aktif! ${state.streak.count} hari berturut-turut 🔥`, 'gold');
+            }
+
+            // --- Render Functions ---
+            function renderAll() {
+                syncStreakStatus();
+                renderSummary();
+                renderStreak();
+                renderHeatmap();
+                renderBadges();
+                renderTargetOptions();
+                renderTargets();
+                renderHistory();
+                renderChart();
+            }
+
+            function renderSummary() {
+                const balance = getTotalBalance();
+                const totalTarget = getTotalTarget();
+                const pct = totalTarget > 0 ? Math.min(100, Math.round((balance / totalTarget) * 100)) : 0;
+
+                const balEl = document.getElementById('totalBalanceDisplay');
+                if (privacyMode) {
+                    balEl.textContent = 'Rp ••••••••';
+                } else {
+                    animateValue(balEl, displayedBalance, balance);
+                }
+                displayedBalance = balance;
+
+                document.getElementById('totalTargetDisplay').textContent = privacyMode ? 'Rp ••••••••' : formatRupiah(totalTarget);
+                document.getElementById('overallPercentLabel').textContent = `${pct}%`;
+                document.getElementById('overallProgressBar').style.width = `${pct}%`;
+            }
+
+            function renderHeatmap() {
+                const container = document.getElementById('streakHeatmap');
+                if (!container) return;
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const totalDays = 84; // 12 minggu
+                const cells = [];
+
+                for (let i = totalDays - 1; i >= 0; i--) {
+                    const d = new Date(today);
+                    d.setDate(today.getDate() - i);
+                    const dStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                    const active = state.streak.history.includes(dStr);
+                    const isToday = i === 0;
+                    const cls = active
+                        ? 'bg-gradient-to-br from-emerald-400 to-gold-300 border-gold-300/60 shadow-[0_0_8px_rgba(52,211,153,0.45)]'
+                        : isToday
+                            ? 'bg-white/10 border-dashed border-white/40'
+                            : 'bg-white/[0.04] border-white/5';
+                    cells.push(`<div title="${dStr}${active ? ' • Aktif 🔥' : ''}" class="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-[5px] border ${cls} transition-transform hover:scale-125"></div>`);
+                }
+                container.innerHTML = cells.join('');
+            }
+
+            function renderBadges() {
+                const grid = document.getElementById('badgesGrid');
+                const pill = document.getElementById('badgeCountPill');
+                const levelLabel = document.getElementById('vaultLevelLabel');
+                if (!grid) return;
+
+                const balance = getTotalBalance();
+                const streak = state.streak.count;
+                const badges = [
+                    { icon: '🥉', title: 'Bronze Keeper', desc: 'Streak ≥ 3 hari', unlocked: streak >= 3 || state.streak.history.length >= 3 },
+                    { icon: '🔥', title: 'On Fire 7D', desc: 'Streak ≥ 7 hari', unlocked: streak >= 7 || state.streak.history.length >= 7 },
+                    { icon: '💎', title: 'Emerald Vault', desc: 'Saldo ≥ Rp 1 Jt', unlocked: balance >= 1000000 },
+                    { icon: '👑', title: 'Gold Legend', desc: 'Saldo ≥ Rp 10 Jt', unlocked: balance >= 10000000 }
+                ];
+
+                const unlockedCount = badges.filter(b => b.unlocked).length;
+                pill.textContent = `${unlockedCount}/${badges.length}`;
+                const levelNames = ['Pemula', 'Penabung Aktif', 'Penjaga Brankas', 'Master Finansial', 'Gold Legend'];
+                levelLabel.textContent = `Level: ${levelNames[unlockedCount]}`;
+
+                grid.innerHTML = badges.map(b => `
+                    <div class="rounded-2xl p-3 border transition ${b.unlocked ? 'bg-gradient-to-br from-emerald-500/15 to-gold-400/15 border-gold-400/35 text-white' : 'bg-white/[0.02] border-white/5 text-gray-500 opacity-60'}">
+                        <div class="text-lg mb-1">${b.unlocked ? b.icon : '🔒'}</div>
+                        <div class="font-display text-xs font-semibold leading-tight">${b.title}</div>
+                        <div class="text-[10px] mt-0.5 ${b.unlocked ? 'text-emerald-300' : 'text-gray-500'}">${b.desc}</div>
+                    </div>
+                `).join('');
+            }
+
+            // --- Render Functions ---
+            function renderAll() {
+                syncStreakStatus();
+                renderSummary();
+                renderStreak();
+                renderTargetOptions();
+                renderTargets();
+                renderHistory();
+                renderChart();
+            }
+
+            function renderSummary() {
+                const balance = getTotalBalance();
+                const totalTarget = getTotalTarget();
+                const pct = totalTarget > 0 ? Math.min(100, Math.round((balance / totalTarget) * 100)) : 0;
+
+                animateValue(document.getElementById('totalBalanceDisplay'), displayedBalance, balance);
+                displayedBalance = balance;
+
+                document.getElementById('totalTargetDisplay').textContent = formatRupiah(totalTarget);
+                document.getElementById('overallPercentLabel').textContent = `${pct}%`;
+                document.getElementById('overallProgressBar').style.width = `${pct}%`;
+            }
+
+            function renderStreak() {
+                const count = state.streak.count;
+                const today = getTodayStr();
+                const isCheckedToday = state.streak.lastDate === today;
+
+                document.getElementById('headerStreakCount').textContent = count;
+                document.getElementById('streakNumber').textContent = count;
+
+                // Atur status api padam (abu-abu) saat 0 streak & menyala saat aktif
+                const flameWrap = document.getElementById('streakFlameWrapper');
+                const subtitle = document.getElementById('streakSubtitle');
+                if (flameWrap) {
+                    flameWrap.classList.toggle('is-inactive', count === 0);
+                }
+                if (subtitle) {
+                    subtitle.textContent = count === 0
+                        ? 'Nabung hari ini untuk menyalakan apimu'
+                        : isCheckedToday
+                            ? 'Api menyala! Pertahankan besok ya'
+                            : 'Nabung hari ini agar apimu tetap menyala';
+                }
+
+                const btn = document.getElementById('checkInBtn');
+                const btnText = document.getElementById('checkInBtnText');
+                if (isCheckedToday) {
+                    btnText.textContent = 'Sudah Check-in Hari Ini ✓';
+                    btn.className = 'w-full py-3 rounded-2xl font-display font-semibold text-xs sm:text-sm tracking-wide transition-all flex items-center justify-center gap-2 bg-white/10 text-emerald-300 border border-emerald-500/30';
+                } else {
+                    btnText.textContent = 'Check-in / Nabung Hari Ini';
+                    btn.className = 'w-full py-3 rounded-2xl font-display font-semibold text-xs sm:text-sm tracking-wide transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-400 text-obsidian hover:shadow-[0_0_20px_rgba(16,185,129,0.35)] active:scale-[0.98]';
+                }
+
+                // 7-day tracker (Sen - Min of current week)
+                const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+                const now = new Date();
+                const dayIndex = (now.getDay() + 6) % 7; // Mon=0 ... Sun=6
+                const tracker = document.getElementById('weekTracker');
+                tracker.innerHTML = '';
+
+                for (let i = 0; i < 7; i++) {
+                    const d = new Date(now);
+                    d.setDate(now.getDate() - (dayIndex - i));
+                    const dStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                    const active = state.streak.history.includes(dStr);
+                    const isToday = dStr === today;
+
+                    const item = document.createElement('div');
+                    item.className = 'flex flex-col items-center gap-1.5';
+                    item.innerHTML = `
+                        <span class="text-[10px] ${isToday ? 'text-gold-300 font-semibold' : 'text-gray-500'}">${days[i]}</span>
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center text-xs transition-all ${
+                            active 
+                                ? 'bg-gradient-to-br from-emerald-500/30 to-gold-400/30 border border-gold-400/50 text-gold-300 shadow-[0_0_12px_rgba(229,184,91,0.3)]' 
+                                : isToday 
+                                    ? 'bg-white/5 border border-dashed border-white/25 text-gray-400' 
+                                    : 'bg-white/[0.03] border border-white/5 text-gray-600'
+                        }">
+                            ${active ? '🔥' : '•'}
+                        </div>
+                    `;
+                    tracker.appendChild(item);
+                }
+            }
+
+            function renderTargetOptions() {
+                const select = document.getElementById('txTarget');
+                select.innerHTML = '';
+                if (state.targets.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = 'general';
+                    opt.textContent = 'Tabungan Umum';
+                    select.appendChild(opt);
+                    return;
+                }
+                state.targets.forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t.id;
+                    opt.textContent = t.name;
+                    select.appendChild(opt);
+                });
+            }
+
+            function renderTargets() {
+                const container = document.getElementById('targetsList');
+                if (state.targets.length === 0) {
+                    container.innerHTML = `<div class="sm:col-span-2 glass-card rounded-3xl p-10 text-center text-gray-400 text-sm">Belum ada target impian. Buat target pertamamu di samping!</div>`;
+                    return;
+                }
+
+                container.innerHTML = state.targets.map(t => {
+                    const saved = getBalanceForTarget(t.id);
+                    const pct = Math.min(100, Math.max(0, Math.round((saved / t.amount) * 100)));
+                    const done = saved >= t.amount;
+
+                    // Kalkulator Proyeksi Saran Nabung Harian
+                    let projectionText = '';
+                    if (!done && t.deadline) {
+                        const [y, m] = t.deadline.split('-').map(Number);
+                        const deadlineDate = new Date(y, m, 0);
+                        const diffDays = Math.max(1, Math.ceil((deadlineDate - new Date()) / (1000 * 60 * 60 * 24)));
+                        const dailyNeed = Math.ceil((t.amount - saved) / diffDays);
+                        projectionText = `Saran nabung: ${formatRupiah(dailyNeed)} / hari`;
+                    }
+
+                    return `
+                        <div class="glass-card rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div>
+                                    <span class="text-[11px] font-mono ${done ? 'text-gold-300' : 'text-emerald-400'}">${done ? 'TERCAPAI 🏆' : 'DEADLINE ' + t.deadline}</span>
+                                    <h4 class="font-display text-lg font-semibold text-white mt-0.5">${escapeHtml(t.name)}</h4>
+                                </div>
+                                <button onclick="deleteTarget('${t.id}')" class="text-gray-500 hover:text-rose-400 transition p-1" title="Hapus target">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="text-gray-300 font-display">${privacyMode ? 'Rp •••••' : formatRupiah(saved)}</span>
+                                    <span class="text-gray-500">dari ${privacyMode ? 'Rp •••••' : formatRupiah(t.amount)}</span>
+                                </div>
+                                <div class="h-2 w-full rounded-full bg-white/5 overflow-hidden">
+                                    <div class="h-full rounded-full ${done ? 'bg-gold-300' : 'bg-gradient-to-r from-emerald-500 to-gold-300'} transition-all duration-700" style="width:${pct}%"></div>
+                                </div>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="text-[11px] text-emerald-300/90 font-medium">${done ? 'Target Selesai ✨' : projectionText}</span>
+                                    <span class="text-[11px] font-display text-gold-300">${pct}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderHistory() {
+                const tbody = document.getElementById('historyTableBody');
+                document.getElementById('txCountBadge').textContent = `${state.transactions.length} Transaksi`;
+
+                if (state.transactions.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-gray-500 text-xs">Belum ada riwayat transaksi.</td></tr>`;
+                    return;
+                }
+
+                const sorted = [...state.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+                tbody.innerHTML = sorted.map(tx => {
+                    const target = state.targets.find(t => t.id === tx.targetId);
+                    const targetName = target ? target.name : 'Tabungan Umum';
+                    const d = new Date(tx.date);
+                    const dateStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                    const isDep = tx.type === 'deposit';
+
+                    return `
+                        <tr class="hover:bg-white/[0.02] transition">
+                            <td class="py-3.5 pr-4 text-xs text-gray-400 whitespace-nowrap">${dateStr}</td>
+                            <td class="py-3.5 pr-4">
+                                <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs bg-white/5 border border-white/10 text-gray-200">${escapeHtml(targetName)}</span>
+                            </td>
+                            <td class="py-3.5 pr-4 text-xs text-gray-400 max-w-[180px] truncate">${escapeHtml(tx.note || '-')}</td>
+                            <td class="py-3.5 pr-4 text-right font-display font-semibold whitespace-nowrap ${isDep ? 'text-emerald-400' : 'text-rose-400'}">
+                                ${isDep ? '+' : '-'}${formatRupiah(tx.amount).replace('Rp ', 'Rp ')}
+                            </td>
+                            <td class="py-3.5 text-right">
+                                <button onclick="deleteTx('${tx.id}')" class="text-gray-500 hover:text-rose-400 transition p-1" title="Hapus transaksi">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            function renderChart() {
+                const container = document.getElementById('chartContainer');
+                const sorted = [...state.transactions].sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                if (sorted.length === 0) {
+                    container.innerHTML = `<p class="text-xs text-gray-500">Tambahkan transaksi untuk melihat grafik pertumbuhan.</p>`;
+                    return;
+                }
+
+                // Compute cumulative points
+                let running = 0;
+                const points = [{ label: 'Awal', val: 0 }];
+                sorted.forEach((tx, idx) => {
+                    running += tx.type === 'deposit' ? tx.amount : -tx.amount;
+                    points.push({ label: `#${idx + 1}`, val: Math.max(0, running) });
+                });
+
+                const maxVal = Math.max(...points.map(p => p.val), 100000);
+                const w = 600, h = 230, padX = 24, padY = 26;
+                const chartW = w - padX * 2;
+                const chartH = h - padY * 2;
+
+                const coords = points.map((p, i) => {
+                    const x = padX + (i / Math.max(points.length - 1, 1)) * chartW;
+                    const y = padY + chartH - (p.val / maxVal) * chartH;
+                    return { x, y, val: p.val };
+                });
+
+                const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x} ${c.y}`).join(' ');
+                const areaPath = `${linePath} L ${coords[coords.length - 1].x} ${h - padY} L ${coords[0].x} ${h - padY} Z`;
+
+                const dotsSvg = coords.map((c, i) => `
+                    <circle cx="${c.x}" cy="${c.y}" r="${i === coords.length - 1 ? 5 : 3}" fill="${i === coords.length - 1 ? '#F2D082' : '#10B981'}" stroke="#07090B" stroke-width="2" />
+                `).join('');
+
+                container.innerHTML = `
+                    <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+                        <defs>
+                            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#10B981"/>
+                                <stop offset="100%" stop-color="#F2D082"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Horizontal grid lines -->
+                        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+                        <line x1="${padX}" y1="${padY + chartH / 2}" x2="${w - padX}" y2="${padY + chartH / 2}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+                        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(255,255,255,0.12)"/>
+
+                        <path d="${areaPath}" fill="url(#areaGrad)" />
+                        <path d="${linePath}" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        ${dotsSvg}
+                    </svg>
+                `;
+            }
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+            }
+
+            // --- Global Actions for Inline onclick ---
+            window.deleteTarget = function(id) {
+                showConfirm('Hapus Target', 'Target ini akan dihapus. Riwayat transaksi terkait tetap tersimpan sebagai Tabungan Umum.', () => {
+                    state.targets = state.targets.filter(t => t.id !== id);
+                    saveState();
+                    renderAll();
+                    showToast('Target berhasil dihapus.');
+                });
+            };
+
+            window.deleteTx = function(id) {
+                showConfirm('Hapus Transaksi', 'Saldo tabungan akan otomatis disesuaikan kembali.', () => {
+                    state.transactions = state.transactions.filter(t => t.id !== id);
+                    saveState();
+                    renderAll();
+                    showToast('Transaksi dihapus.');
+                });
+            };
+
+            // --- Event Listeners ---
+            document.getElementById('currentDateLabel').textContent = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            formatInputWithDots(document.getElementById('txAmount'));
+            formatInputWithDots(document.getElementById('targetAmount'));
+
+            // Toggle Login Password Visibility
+            document.getElementById('toggleLoginPw').addEventListener('click', () => {
+                const input = document.getElementById('loginPassword');
+                input.type = input.type === 'password' ? 'text' : 'password';
+            });
+
+            // Login Form Submit
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pw = document.getElementById('loginPassword').value;
+                const lockCard = document.getElementById('lockCard');
+                const errorEl = document.getElementById('loginError');
+
+                if (pw === state.password) {
+                    errorEl.classList.add('opacity-0');
+                    const lockScreen = document.getElementById('lockScreen');
+                    lockScreen.style.opacity = '0';
+                    lockScreen.style.filter = 'blur(12px)';
+                    lockScreen.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        lockScreen.classList.add('hidden');
+                        document.getElementById('appContainer').classList.remove('hidden');
+                        resetAutoLockTimer();
+                        renderAll();
+                    }, 450);
+                } else {
+                    errorEl.textContent = 'Kata sandi salah. Silakan coba lagi.';
+                    errorEl.classList.remove('opacity-0');
+                    lockCard.classList.remove('animate-shake');
+                    void lockCard.offsetWidth;
+                    lockCard.classList.add('animate-shake');
+                }
+            });
+
+            // Lock / Logout Button
+            document.getElementById('lockBtn').addEventListener('click', () => {
+                const lockScreen = document.getElementById('lockScreen');
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('appContainer').classList.add('hidden');
+                lockScreen.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    lockScreen.style.opacity = '1';
+                    lockScreen.style.filter = 'none';
+                    lockScreen.style.pointerEvents = 'auto';
+                });
+            });
+
+            // Check-in Streak Button
+            document.getElementById('checkInBtn').addEventListener('click', () => doCheckIn(false));
+
+            // Sound Toggle Button
+            document.getElementById('soundToggleBtn').addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+                showToast(soundEnabled ? 'Efek suara diaktifkan.' : 'Efek suara dimatikan.');
+            });
+
+            // Privacy Mode Toggle (Sensor Saldo)
+            document.getElementById('togglePrivacyBtn').addEventListener('click', () => {
+                privacyMode = !privacyMode;
+                renderSummary();
+                renderTargets();
+            });
+
+            // Reset Auto-Lock Timer on User Activity
+            ['click', 'keydown', 'mousemove', 'touchstart'].forEach(evt => {
+                document.addEventListener(evt, resetAutoLockTimer, { passive: true });
+            });
+
+            // Preview / Uji Efek Streak Animation Button
+            document.getElementById('previewStreakAnimBtn').addEventListener('click', () => {
+                triggerStreakComboAnimation('🔥 ON FIRE!');
+                showToast('Preview animasi streak aktif!', 'gold');
+            });
+
+            // Tab Navigation
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-white/10', 'text-white', 'border-white/15');
+                        b.classList.add('text-gray-400', 'border-transparent');
+                    });
+                    btn.classList.add('active', 'bg-white/10', 'text-white', 'border-white/15');
+                    btn.classList.remove('text-gray-400', 'border-transparent');
+
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                    document.getElementById(btn.dataset.tab).classList.add('active');
+                });
+            });
+
+            // Transaction Mode Switch
+            const modeDepositBtn = document.getElementById('modeDeposit');
+            const modeWithdrawBtn = document.getElementById('modeWithdraw');
+            const txSubmitBtn = document.getElementById('txSubmitBtn');
+            const autoStreakLabel = document.getElementById('autoStreakLabel');
+
+            modeDepositBtn.addEventListener('click', () => {
+                txMode = 'deposit';
+                modeDepositBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 transition';
+                modeWithdrawBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition';
+                txSubmitBtn.textContent = 'Simpan Setoran';
+                txSubmitBtn.className = 'w-full py-3.5 rounded-xl font-display font-semibold text-sm text-obsidian bg-gradient-to-r from-gold-300 to-emerald-400 hover:opacity-95 active:scale-[0.98] transition mt-2';
+                autoStreakLabel.classList.remove('hidden');
+            });
+
+            modeWithdrawBtn.addEventListener('click', () => {
+                txMode = 'withdraw';
+                modeWithdrawBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/20 text-rose-300 transition';
+                modeDepositBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition';
+                txSubmitBtn.textContent = 'Catat Penarikan';
+                txSubmitBtn.className = 'w-full py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-rose-500 to-amber-500 hover:opacity-95 active:scale-[0.98] transition mt-2';
+                autoStreakLabel.classList.add('hidden');
+            });
+
+            // Submit Transaction
+            document.getElementById('txForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const amount = parseNumberInput(document.getElementById('txAmount').value);
+                if (amount <= 0) {
+                    showToast('Masukkan nominal yang valid.', 'error');
+                    return;
+                }
+                const targetId = document.getElementById('txTarget').value;
+                const note = document.getElementById('txNote').value.trim();
+
+                state.transactions.push({
+                    id: 'tx_' + Date.now(),
+                    type: txMode,
+                    amount,
+                    targetId,
+                    note,
+                    date: new Date().toISOString()
+                });
+
+                // Check if target just reached
+                const targetObj = state.targets.find(t => t.id === targetId);
+                if (txMode === 'deposit' && targetObj && getBalanceForTarget(targetId) >= targetObj.amount) {
+                    triggerConfetti();
+                    playSound('streak');
+                    showToast(`Selamat! Target "${targetObj.name}" tercapai!`, 'gold');
+                } else {
+                    if (txMode === 'deposit') playSound('deposit');
+                    showToast(txMode === 'deposit' ? 'Setoran berhasil dicatat!' : 'Penarikan berhasil dicatat.');
+                }
+
+                if (txMode === 'deposit' && document.getElementById('autoCheckIn').checked) {
+                    if (state.streak.lastDate !== getTodayStr()) {
+                        doCheckIn(true);
+                    }
+                }
+
+                saveState();
+                e.target.reset();
+                renderAll();
+            });
+
+            // Submit New Target
+            document.getElementById('targetForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('targetName').value.trim();
+                const amount = parseNumberInput(document.getElementById('targetAmount').value);
+                const deadline = document.getElementById('targetDeadline').value;
+
+                if (!name || amount <= 0 || !deadline) {
+                    showToast('Lengkapi semua kolom target.', 'error');
+                    return;
+                }
+
+                state.targets.push({
+                    id: 't_' + Date.now(),
+                    name,
+                    amount,
+                    deadline
+                });
+
+                saveState();
+                e.target.reset();
+                renderAll();
+                showToast('Target impian baru berhasil ditambahkan!');
+            });
+
+            // Change Password Form
+            document.getElementById('changePwForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const oldPw = document.getElementById('oldPw').value;
+                const newPw = document.getElementById('newPw').value;
+                if (oldPw !== state.password) {
+                    showToast('Password lama tidak sesuai.', 'error');
+                    return;
+                }
+                if (newPw.length < 4) {
+                    showToast('Password baru minimal 4 karakter.', 'error');
+                    return;
+                }
+                state.password = newPw;
+                saveState();
+                e.target.reset();
+                showToast('Password brankas berhasil diperbarui!');
+            });
+
+            // Export Data JSON
+            document.getElementById('exportJsonBtn').addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `rehanabung-backup-${getTodayStr()}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Backup data berhasil diunduh.');
+            });
+
+            // Import Data JSON
+            document.getElementById('importJsonInput').addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(reader.result);
+                        if (!parsed || !Array.isArray(parsed.transactions) || !Array.isArray(parsed.targets)) {
+                            showToast('Format file JSON tidak valid.', 'error');
+                            return;
+                        }
+                        state = { ...structuredClone(defaultState), ...parsed };
+                        saveState();
+                        renderAll();
+                        showToast('Data backup berhasil dipulihkan!', 'gold');
+                    } catch {
+                        showToast('Gagal membaca file JSON.', 'error');
+                    }
+                    e.target.value = '';
+                };
+                reader.readAsText(file);
+            });
+
+            // Reset All Data
+            document.getElementById('resetDataBtn').addEventListener('click', () => {
+                showConfirm('Reset Semua Data?', 'Seluruh saldo, target, riwayat, dan streak akan dikembalikan ke awal. Password tetap tersimpan.', () => {
+                    const currentPw = state.password;
+                    state = structuredClone(defaultState);
+                    state.password = currentPw;
+                    state.transactions = [];
+                    saveState();
+                    renderAll();
+                    showToast('Semua data tabungan telah direset.');
+                });
+            });
+
+            // ==========================================
+            // SPECULAR LIGHT STREAK ON GLASS CARDS & BG SPOTLIGHT
+            // ==========================================
+            const bgStage = document.getElementById('bgStage');
+            document.addEventListener('mousemove', (e) => {
+                // Update background interactive grid spotlight coordinates
+                if (bgStage) {
+                    bgStage.style.setProperty('--bg-mouse-x', `${e.clientX}px`);
+                    bgStage.style.setProperty('--bg-mouse-y', `${e.clientY}px`);
+                }
+                document.querySelectorAll('.glass-card').forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // ==========================================
+            // INTERACTIVE CUSTOM CURSOR (LERP TRAILING)
+            // ==========================================
+            const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+            if (isFinePointer) {
+                const dot = document.getElementById('cursorDot');
+                const ring = document.getElementById('cursorRing');
+                let mouseX = window.innerWidth / 2;
+                let mouseY = window.innerHeight / 2;
+                let ringX = mouseX;
+                let ringY = mouseY;
+
+                window.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    dot.style.left = `${mouseX}px`;
+                    dot.style.top = `${mouseY}px`;
+                });
+
+                function animateCursor() {
+                    // Smooth trailing lerp
+                    ringX += (mouseX - ringX) * 0.16;
+                    ringY += (mouseY - ringY) * 0.16;
+                    ring.style.left = `${ringX}px`;
+                    ring.style.top = `${ringY}px`;
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+
+                // Hover state for interactive elements
+                const interactiveSelector = 'a, button, input, select, label, .glass-card';
+                document.addEventListener('mouseover', (e) => {
+                    if (e.target.closest(interactiveSelector)) {
+                        ring.classList.add('is-hover');
+                        dot.classList.add('is-hover');
+                    }
+                });
+                document.addEventListener('mouseout', (e) => {
+                    if (e.target.closest(interactiveSelector)) {
+                        ring.classList.remove('is-hover');
+                        dot.classList.remove('is-hover');
+                    }
+                });
+
+                // Click ripple / scale down feedback
+                window.addEventListener('mousedown', () => ring.classList.add('is-down'));
+                window.addEventListener('mouseup', () => ring.classList.remove('is-down'));
+            }
+        })();
+    </script>
+</body>
+</html>
